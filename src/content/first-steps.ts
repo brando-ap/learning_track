@@ -1,0 +1,126 @@
+import type { Skill } from '../domain/types'
+
+export const firstSteps: Skill = {
+  id: 'first-steps',
+  title: 'First Steps',
+  epithet: 'Every quest begins with a single word.',
+  concept: 'Printing with console.log, strings, and numbers.',
+  prerequisites: [],
+  position: [-22, 8],
+  lesson: [
+    {
+      kind: 'prose',
+      body: 'A program is a list of instructions, read top to bottom, one line at a time. JavaScript is the language this realm speaks — and your first instruction is the one you will use more than any other: `console.log(...)` prints something to the console, the adventurer\'s journal. Whatever you put between the parentheses gets written down.',
+    },
+    {
+      kind: 'code',
+      caption: 'The message travels inside the parentheses:',
+      code: 'console.log("Hail, adventurer!");',
+      output: ['Hail, adventurer!'],
+    },
+    {
+      kind: 'prose',
+      body: 'The quotes matter. Text wrapped in matching quotes is a string — JavaScript treats it as words, not instructions. Without quotes, `Hail` would be read as the name of some variable that does not exist, and the spell fizzles. Numbers are different: they need no quotes, and JavaScript will happily do arithmetic with them right where they stand.',
+    },
+    {
+      kind: 'code',
+      caption: 'Numbers go bare, and math happens before printing:',
+      code: 'console.log(2 + 3);',
+      output: ['5'],
+    },
+    {
+      kind: 'prose',
+      body: 'One more mark to know: `//` starts a comment. Everything after it on that line is a note for humans — JavaScript skips it entirely. You will see comments in your starter code pointing at where to work.',
+    },
+    {
+      kind: 'code',
+      code: '// this line is ignored completely\nconsole.log("but this one runs");',
+      output: ['but this one runs'],
+    },
+    {
+      kind: 'tryit',
+      caption: 'The console below is real — this code actually runs. Change the words, break the quotes on purpose to see an error, add a line:',
+      code: 'console.log("Hello from the road!");\nconsole.log(6 * 7);\n// add a third line of your own\n',
+    },
+  ],
+  exercises: [
+    {
+      format: 'mcq',
+      id: 'fs-1',
+      title: 'The Speaking Stone',
+      prompt: 'Every adventure needs a voice. In JavaScript, `console.log(...)` is yours. What does this spell do?',
+      code: 'console.log("Hello!");',
+      options: [
+        'Prints Hello! to the console',
+        'Shows a popup window',
+        'Sends Hello! over the internet',
+        'Nothing — it is only a comment',
+      ],
+      correctIndex: 0,
+      explanation:
+        '`console.log` writes its message to the console — the adventurer\'s journal. You will use it constantly to see what your code is doing.',
+      xp: 10,
+    },
+    {
+      format: 'code',
+      id: 'fs-2',
+      title: 'Hello, World',
+      prompt: 'Tradition demands it: make your code print exactly `Hello, world!` — capital H, comma, exclamation mark.',
+      starterCode: '// Print your first words below\n',
+      checks: [{ kind: 'logs', label: 'prints "Hello, world!"', expected: ['Hello, world!'] }],
+      hints: [
+        'Use console.log( ) with your message inside the parentheses.',
+        'Text must be wrapped in quotes: console.log("Hello, world!")',
+        'Check the spelling exactly: capital H, lowercase w, comma, exclamation mark.',
+      ],
+      solution: 'console.log("Hello, world!");',
+      xp: 20,
+    },
+    {
+      format: 'code',
+      id: 'fs-3',
+      title: 'Echoes in the Hall',
+      prompt: 'The great hall echoes every cry. Print `For glory!` exactly twice — two separate lines.',
+      starterCode: '// The same cry, twice\n',
+      checks: [{ kind: 'logs', label: 'prints "For glory!" twice', expected: ['For glory!', 'For glory!'] }],
+      hints: ['Each console.log prints one line.', 'Write two console.log lines, one after the other.'],
+      solution: 'console.log("For glory!");\nconsole.log("For glory!");',
+      xp: 20,
+    },
+    {
+      format: 'mcq',
+      id: 'fs-4',
+      title: 'True Strings',
+      prompt: 'Strings are text wrapped in matching quotes. Which of these is a valid string?',
+      options: ['"dragon"', 'dragon', '"dragon\'', '(dragon)'],
+      correctIndex: 0,
+      explanation:
+        'Quotes must match: start and end with the same kind. `"dragon"` works; bare dragon is treated as a variable name, and mismatched quotes are an error.',
+      xp: 10,
+    },
+    {
+      format: 'code',
+      id: 'fs-5',
+      title: 'Numbers Speak Too',
+      prompt: 'Numbers need no quotes. Print the result of `6 * 7` — let JavaScript do the arithmetic. Do not type 42 yourself.',
+      starterCode: '// Multiply inside console.log\n',
+      checks: [{ kind: 'logs', label: 'prints 42', expected: ['42'] }],
+      hints: ['You can put math straight inside the parentheses: console.log(2 + 2)', 'The * symbol means multiply.'],
+      solution: 'console.log(6 * 7);',
+      xp: 20,
+    },
+    {
+      format: 'code',
+      id: 'fs-6',
+      title: 'Provisions Check',
+      prompt: 'Before setting out, read the checklist aloud. Print these three lines, in order: `Torch: lit` then `Sword: sharpened` then `Boots: laced`',
+      starterCode: '// Three lines, three console.logs\n',
+      checks: [
+        { kind: 'logs', label: 'prints the checklist in order', expected: ['Torch: lit', 'Sword: sharpened', 'Boots: laced'] },
+      ],
+      hints: ['One console.log per line, in the order shown.', 'Copy the text exactly — capital letters and colons matter.'],
+      solution: 'console.log("Torch: lit");\nconsole.log("Sword: sharpened");\nconsole.log("Boots: laced");',
+      xp: 20,
+    },
+  ],
+}
